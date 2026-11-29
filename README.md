@@ -22,18 +22,22 @@ not in it.*
 <!-- branches:start -->
 ## Branches
 
-*Read from GitHub on 2026-09-29. 4 branches.*
+*Read from GitHub on 2026-11-28. 5 branches.*
 
-- **Default branch on GitHub:** `main`. It does **not** yet have this README or the audit fixes; those are on `claude/repo-code-analysis-y4n1k7`, which contains every commit of `main` and more, so it can be fast-forwarded without losing anything.
-- **`claude/repo-code-analysis-y4n1k7`** is where the README audit, the screenshots and the fixes were made.
-- **1 other branch holds commits that `claude/repo-code-analysis-y4n1k7` does not have.** The newest is `claude/linux-build-cleanup-dfpu0e` (last commit 2026-09-15, 1 commit not in the work branch). Check it before assuming the work branch is the whole story.
+- **Default branch on GitHub:** `main`, which holds this README. Its latest commit is Nov 16, 2026, 10:23 PM CT.
+- The other branches hold older experiments and the Sept 29 README audit work. The earlier note that the default branch lacked this README is no longer true.
 
-| Branch | Last commit | Not in the work branch | Last commit message |
-| --- | --- | --- | --- |
-| `claude/repo-code-analysis-y4n1k7` (work branch) | 2026-09-29 | - | this README and the audit fixes |
-| `claude/linux-build-cleanup-dfpu0e` | 2026-09-15 | 1 | docs: README, a committed .env, and confirmation check-mate-api- forked  |
-| `main` (default) | 2026-02-08 | 0 | Fix silence issue - set streamSid before OpenAI connection |
-| `master` | 2026-01-24 | 0 | Make AI conversational like ChatGPT/Perplexity platforms |
+<details><summary>All 5 branches</summary>
+
+| Branch | Last commit | Last commit message |
+| --- | --- | --- |
+| `main` (default) | 2026-11-16 | Remove hardcoded secrets; read them from the environment |
+| `draft/security-sms-grok47-20261106` | 2026-11-06 | security: update SMS model to grok-4.7 without runtime activation |
+| `claude/repo-code-analysis-y4n1k7` | 2026-09-29 | README: default branch now carries the audited README and fixes |
+| `claude/linux-build-cleanup-dfpu0e` | 2026-09-15 | docs: README, a committed .env, and confirmation check-mate-api- forked this |
+| `master` | 2026-01-24 | Make AI conversational like ChatGPT/Perplexity platforms |
+
+</details>
 
 <!-- branches:end -->
 
