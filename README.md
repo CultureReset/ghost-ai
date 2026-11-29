@@ -113,3 +113,88 @@ See `backend-api/GHOST-AI-SETUP.md` for its settings.
   work as written.
 - Prices disagree: the site says $20 a month; the disabled demo route speaks
   $49, $50 and $99; `stripe.service.js` lists plans at $0, $29, $99 and $299.
+
+## Code reference
+
+Checked against the code on the default branch on 2026-11-28. These are the things the code uses that the sections above do not mention.
+
+### Environment variables read by the code
+
+| Variable | Read in |
+|---|---|
+| `ADMIN_PHONE_NUMBER` | `backend-api/src/routes/cybercheck/voice-crm.js:27` |
+| `API_BASE_URL` | `backend-api/src/routes/ghost-os/demo.js:171` |
+| `API_URL` | `backend-api/src/routes/user/platforms.js:260` |
+| `ENABLE_GCR_SYNC` | `backend-api/test-gcr-sync.js:18` |
+| `FACEBOOK_APP_ID` | `backend-api/src/routes/user/platforms.js:314` |
+| `FACEBOOK_APP_SECRET` | `backend-api/src/routes/cybercheck/social-media.js:11` |
+| `FB_API_VERSION` | `backend-api/src/routes/cybercheck/social-media.js:46` |
+| `FRONTEND_URL` | `backend-api/src/services/email.service.js:81` |
+| `GCR_SHEET_NAME` | `backend-api/test-gcr-sync.js:16` |
+| `GCR_SPREADSHEET_ID` | `backend-api/test-gcr-sync.js:15` |
+| `GHOST_OS_WAITLIST_NUMBER` | `backend-api/fix-twilio-webhook.js:11` |
+| `GOOGLE_CLIENT_ID` | `backend-api/src/routes/user/platforms.js:258` |
+| `GOOGLE_CLIENT_SECRET` | `backend-api/src/routes/user/platforms.js:259` |
+| `GOOGLE_CLOUD_CREDENTIALS_JSON` | `backend-api/src/services/ocr.service.js:11` |
+| `GOOGLE_REDIRECT_URI` | `backend-api/src/routes/user/platforms.js:283` |
+| `GOOGLE_SERVICE_ACCOUNT_KEY_FILE` | `backend-api/test-gcr-sync.js:17` |
+| `OPENAI_REALTIME_API_KEY` | `backend-api/src/services/realtime-voice.service.js:242` |
+| `OPENAI_REALTIME_URL` | `backend-api/src/services/realtime-voice.service.js:237` |
+| `PERPLEXITY_API_KEY` | `backend-api/src/services/sms-ai.service.js:22` |
+| `REDIS_HOST` | `backend-api/src/workers/receiptWorker.js:10` |
+| `REDIS_PASSWORD` | `backend-api/src/config/redis.js:8` |
+| `REDIS_PORT` | `backend-api/src/workers/receiptWorker.js:11` |
+| `REDIS_TLS` | `backend-api/src/workers/receiptWorker.js:13` |
+| `SENDGRID_FROM_EMAIL` | `backend-api/src/services/email.service.js:10` |
+| `SENDGRID_FROM_NAME` | `backend-api/src/services/email.service.js:11` |
+| `SHEET_NAME` | `backend-api/gcr-google-sheets-sync.js:54` |
+| `SOCIAL_MEDIA_REDIRECT_URI` | `backend-api/src/routes/cybercheck/social-media.js:13` |
+| `SPREADSHEET_ID` | `backend-api/inspect-google-sheets.js:33` |
+| `STRIPE_PRICE_BASIC` | `backend-api/src/services/stripe.service.js:27` |
+
+### HTTP routes
+
+Routes defined in code that the sections above do not mention:
+
+| Method | Path | Defined in |
+|---|---|---|
+| ALL | `/status` | `backend-api/src/routes/ghost-ai.js:440` |
+| GET | `/available` | `backend-api/src/routes/cybercheck/tools.js:7` |
+| GET | `/connected/:userId` | `backend-api/src/routes/cybercheck/tools.js:90` |
+| POST | `/connect` | `backend-api/src/routes/cybercheck/tools.js:116` |
+| DELETE | `/disconnect/:userId/:toolId` | `backend-api/src/routes/cybercheck/tools.js:153` |
+| PATCH | `/:automationId/toggle` | `backend-api/src/routes/cybercheck/automations.js:108` |
+| GET | `/templates/all` | `backend-api/src/routes/cybercheck/automations.js:170` |
+| GET | `/leads` | `backend-api/src/routes/admin/dashboard.js:80` |
+| GET | `/activity` | `backend-api/src/routes/admin/dashboard.js:123` |
+| PATCH | `/leads/:id` | `backend-api/src/routes/admin/dashboard.js:161` |
+| POST | `/webhook` | `backend-api/src/routes/cybercheck/phone.js:20` |
+| POST | `/recording-complete` | `backend-api/src/routes/cybercheck/phone.js:61` |
+| POST | `/recording-status` | `backend-api/src/routes/cybercheck/phone.js:104` |
+| POST | `/forward-complete` | `backend-api/src/routes/cybercheck/phone.js:124` |
+| GET | `/calls` | `backend-api/src/routes/cybercheck/phone.js:145` |
+| GET | `/calls/:call_sid` | `backend-api/src/routes/cybercheck/phone.js:194` |
+| POST | `/customer-query` | `backend-api/src/routes/cybercheck/ai.js:14` |
+| POST | `/customer-feedback` | `backend-api/src/routes/cybercheck/ai.js:90` |
+| POST | `/owner-query` | `backend-api/src/routes/cybercheck/ai.js:122` |
+| GET | `/config` | `backend-api/src/routes/cybercheck/ai.js:203` |
+| GET | `/interactions` | `backend-api/src/routes/cybercheck/ai.js:304` |
+| GET | `/fuel` | `backend-api/src/routes/cybercheck/ai.js:347` |
+| GET | `/plans` | `backend-api/src/routes/cybercheck/billing.js:26` |
+| POST | `/checkout` | `backend-api/src/routes/cybercheck/billing.js:74` |
+| POST | `/portal` | `backend-api/src/routes/cybercheck/billing.js:119` |
+| GET | `/usage` | `backend-api/src/routes/cybercheck/billing.js:149` |
+| GET | `/usage/history` | `backend-api/src/routes/cybercheck/billing.js:198` |
+| GET | `/invoices` | `backend-api/src/routes/cybercheck/billing.js:282` |
+| GET | `/sections` | `backend-api/src/routes/gcr/gcr-featured.js:14` |
+| GET | `/sections/:sectionKey/businesses` | `backend-api/src/routes/gcr/gcr-featured.js:45` |
+| GET | `/admin/available-businesses` | `backend-api/src/routes/gcr/gcr-featured.js:103` |
+| POST | `/admin/sections/:sectionKey/add` | `backend-api/src/routes/gcr/gcr-featured.js:137` |
+| DELETE | `/admin/businesses/:id` | `backend-api/src/routes/gcr/gcr-featured.js:239` |
+| PUT | `/admin/businesses/:id/order` | `backend-api/src/routes/gcr/gcr-featured.js:267` |
+| PUT | `/admin/businesses/:id/move` | `backend-api/src/routes/gcr/gcr-featured.js:303` |
+| GET | `/connections` | `backend-api/src/routes/user/platforms.js:15` |
+| GET | `/oauth/:platform/start` | `backend-api/src/routes/user/platforms.js:46` |
+| GET | `/oauth/:platform/callback` | `backend-api/src/routes/user/platforms.js:100` |
+| DELETE | `/connections/:id` | `backend-api/src/routes/user/platforms.js:167` |
+| POST | `/connections/:id/refresh` | `backend-api/src/routes/user/platforms.js:198` |
